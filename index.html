@@ -150,12 +150,11 @@
         .bio { font-size: 0.88rem; color: #00ff41; margin-bottom: 12px; font-family: monospace; min-height: 20px; transform: translateZ(25px); }
         body.light-theme .bio { color: #059669; font-weight: 600; }
 
-        /* Live Online Pill trên Profile Card */
         .online-connect-pill {
             display: inline-flex; align-items: center; gap: 7px;
             padding: 5px 13px; border-radius: 20px; margin-bottom: 12px;
             background: rgba(0, 255, 65, 0.12); border: 1px solid rgba(0, 255, 65, 0.4);
-            font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+            color: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.2s;
             font-family: monospace;
         }
         body.light-theme .online-connect-pill { background: rgba(5, 150, 105, 0.1); border-color: rgba(5, 150, 105, 0.35); color: #065f46; }
@@ -213,7 +212,7 @@
         .social-links a:hover { transform: translateY(-3px); background: #00ff41; color: #000; }
         .copyright { font-size: 0.72rem; opacity: 0.65; }
 
-        /* ================= RIGHT PANELS (ANALYTICS + SHOWCASE) ================= */
+        /* ================= RIGHT PANELS ================= */
         .showcase-panel {
             background: rgba(8, 18, 12, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(0, 255, 65, 0.35); border-radius: 26px; padding: 20px 22px;
@@ -235,10 +234,7 @@
         .mini-btn:hover { background: #00ff41; color: #000; }
         .mini-btn.off { border-color: rgba(248, 113, 113, 0.5); color: #f87171; background: rgba(248, 113, 113, 0.1); }
 
-        /* Grid thống kê ảo */
-        .stats-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px;
-        }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
         @media (max-width: 520px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
         .stat-box {
             background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(0, 255, 65, 0.2);
@@ -250,7 +246,6 @@
         body.light-theme .stat-val { color: #059669; }
         .stat-sub { font-size: 0.66rem; margin-top: 2px; font-family: monospace; opacity: 0.85; }
 
-        /* Biểu đồ đường Sparkline */
         .sparkline-wrap {
             background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(0, 255, 65, 0.18);
             border-radius: 14px; padding: 8px 10px; margin-bottom: 12px;
@@ -258,10 +253,7 @@
         body.light-theme .sparkline-wrap { background: rgba(240, 253, 244, 0.8); }
         #traffic-chart { width: 100%; height: 68px; display: block; }
 
-        /* Live feed hoạt động ảo */
-        .activity-feed {
-            display: flex; flex-direction: column; gap: 6px; max-height: 112px; overflow-y: auto; padding-right: 4px;
-        }
+        .activity-feed { display: flex; flex-direction: column; gap: 6px; max-height: 112px; overflow-y: auto; padding-right: 4px; }
         .feed-item {
             font-size: 0.73rem; font-family: monospace; padding: 6px 10px; border-radius: 10px;
             background: rgba(0, 255, 65, 0.07); border-left: 3px solid #00ff41;
@@ -383,7 +375,7 @@
     <!-- MÀN HÌNH LOADING & INTRO -->
     <div id="intro-gate">
         <div class="intro-card">
-            <img src="logo.jpg" alt="ThanhDev Hub" class="intro-logo" onerror="this.src='https://ui-avatars.com/api/?name=ThanhDev+Hub&background=0a140e&color=00ff41&size=140'">
+            <img src="logo.jpg" alt="ThanhDev Hub" class="intro-logo" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=ThanhDev+Hub&background=0a140e&color=00ff41&size=140'">
             <div class="intro-badge"><i class="fas fa-bolt"></i> THANHDEV HUB</div>
             <h1 class="intro-title">Nguyễn Trung Thành</h1>
             <div id="loading-stage">
@@ -416,20 +408,19 @@
 
                 <div class="avatar-wrapper" id="avatar-flip-box" onclick="manualFlipAvatar()">
                     <div class="avatar-flipper">
-                        <img src="anh.jpg" alt="Nguyễn Trung Thành" class="avatar-face avatar-front" onerror="this.src='https://ui-avatars.com/api/?name=Trung+Thanh&background=0a140e&color=00ff41&size=140'">
-                        <img src="logo.jpg" alt="ThanhDev Hub Logo" class="avatar-face avatar-back" onerror="this.src='https://ui-avatars.com/api/?name=ThanhDev+Hub&background=0a140e&color=00ff41&size=140'">
+                        <img src="anh.jpg" alt="Nguyễn Trung Thành" class="avatar-face avatar-front" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Trung+Thanh&background=0a140e&color=00ff41&size=140'">
+                        <img src="logo.jpg" alt="ThanhDev Hub Logo" class="avatar-face avatar-back" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=ThanhDev+Hub&background=0a140e&color=00ff41&size=140'">
                     </div>
                     <span class="status-dot"></span>
                 </div>
 
                 <div class="name">Nguyễn Trung Thành</div>
-                <div class="bio" id="typing-text">> </div>
+                <div class="bio" id="typing-text">&gt; </div>
 
-                <!-- Nút đang Online kết nối (bấm để bật/tắt mô phỏng) -->
                 <div>
                     <button class="online-connect-pill" id="online-pill-btn" onclick="toggleVirtualTraffic()" title="Bấm để bật/tắt kết nối người dùng ảo">
                         <span class="live-dot" id="live-dot"></span>
-                        <span id="pill-online-text">14 đang online</span>
+                        <span id="pill-online-text">16 đang online</span>
                         <span id="pill-trend" class="trend-up">▲ +2</span>
                     </button>
                 </div>
@@ -458,7 +449,7 @@
                         <button class="ctrl-btn" id="loop-btn" onclick="toggleLoop()"><i class="fas fa-redo"></i></button>
                     </div>
                     <div class="volume-box">
-                        <i class="fas fa-volume-up" id="mute-icon" onclick="toggleMute()"></i>
+                        <i class="fas fa-volume-up" id="mute-icon" onclick="toggleMute()" style="cursor:pointer;"></i>
                         <input type="range" id="volume-bar" min="0" max="1" step="0.05" value="0.8">
                     </div>
                 </div>
@@ -468,7 +459,8 @@
                     <button class="action-btn" onclick="fetchGitHubRepos()"><i class="fab fa-github"></i> <span id="txt-git">Dự Án GitHub</span></button>
                 </div>
 
-                <audio id="local-audio" src="nhac.mp3" crossorigin="anonymous"></audio>
+                <!-- BỎ crossorigin="anonymous" để không bị lỗi chặn phát file nhạc -->
+                <audio id="local-audio" src="nhac.mp3" preload="metadata"></audio>
 
                 <div class="social-links">
                     <a href="https://www.facebook.com/?locale=vi_VN" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -483,29 +475,28 @@
 
         <!-- CỘT PHẢI: THỐNG KÊ ẢO + LIVE WEB SHOWCASE -->
         <div class="right-stack">
-            <!-- BẢNG THỐNG KÊ LƯU LƯỢNG TRUY CẬP ẢO -->
             <section class="showcase-panel">
                 <div class="panel-header">
                     <span><i class="fas fa-chart-line"></i> <span id="txt-traffic-title">Thống Kê Truy Cập Trực Tiếp</span></span>
                     <button class="mini-btn" id="traffic-toggle-btn" onclick="toggleVirtualTraffic()">
-                        <i class="fas fa-circle" style="color:#4ade80; font-size:0.55rem;"></i> <span id="traffic-btn-txt">Đang kết nối</span>
+                        <i class="fas fa-circle" id="traffic-btn-dot" style="color:#4ade80; font-size:0.55rem;"></i> <span id="traffic-btn-txt">Đang kết nối</span>
                     </button>
                 </div>
 
                 <div class="stats-grid">
                     <div class="stat-box">
                         <div class="stat-label" id="lbl-stat-online">Đang Online</div>
-                        <div class="stat-val" id="stat-online">14</div>
+                        <div class="stat-val" id="stat-online">16</div>
                         <div class="stat-sub trend-up" id="stat-online-delta">▲ +2 vừa vào</div>
                     </div>
                     <div class="stat-box">
                         <div class="stat-label" id="lbl-stat-today">Hôm Nay</div>
-                        <div class="stat-val" id="stat-today">248</div>
+                        <div class="stat-val" id="stat-today">249</div>
                         <div class="stat-sub" id="lbl-stat-sessions">Lượt phiên</div>
                     </div>
                     <div class="stat-box">
                         <div class="stat-label" id="lbl-stat-total">Tổng Truy Cập</div>
-                        <div class="stat-val" id="stat-total">12,845</div>
+                        <div class="stat-val" id="stat-total">12,846</div>
                         <div class="stat-sub">All-time</div>
                     </div>
                     <div class="stat-box">
@@ -522,7 +513,6 @@
                 <div class="activity-feed" id="activity-feed"></div>
             </section>
 
-            <!-- LIVE WEB SHOWCASE -->
             <section class="showcase-panel">
                 <div class="panel-header">
                     <span><i class="fas fa-globe"></i> <span id="txt-showcase">Live Web Showcase</span></span>
@@ -541,83 +531,41 @@
         </div>
     </div>
 
-    <!-- ================= MENU TIỆN ÍCH NỔI ================= -->
+    <!-- MENU TIỆN ÍCH NỔI -->
     <div class="fab-wrapper">
         <div class="utility-menu" id="utility-menu">
             <div class="menu-header-title">
                 <span id="menu-title-txt"><i class="fas fa-sliders-h"></i> Menu Tiện Ích</span>
                 <button class="icon-btn" style="width:24px;height:24px;font-size:0.7rem;" onclick="toggleUtilityMenu()"><i class="fas fa-times"></i></button>
             </div>
-
             <div class="lang-pills">
                 <button class="lang-pill active" id="pill-vi" onclick="setLanguage('vi')">🇻🇳 Tiếng Việt</button>
                 <button class="lang-pill" id="pill-en" onclick="setLanguage('en')">🇺🇸 English</button>
             </div>
-
             <div class="menu-divider"></div>
-
-            <button class="menu-item" onclick="addToHomeScreen()">
-                <i class="fas fa-mobile-screen-button"></i> <span id="m-shortcut">Tạo lối tắt màn hình chính</span>
-            </button>
-            <button class="menu-item" onclick="copyURL(); toggleUtilityMenu();">
-                <i class="fas fa-link"></i> <span id="m-copy">Sao chép địa chỉ liên kết</span>
-            </button>
-            <button class="menu-item" onclick="openInPageSearch()">
-                <i class="fas fa-magnifying-glass"></i> <span id="m-find">Tìm trong trang</span>
-            </button>
-            <button class="menu-item" onclick="openTranslateModal()">
-                <i class="fas fa-language"></i> <span id="m-translate">Dịch trang web</span>
-            </button>
-            <button class="menu-item" onclick="openModal('controlModal'); toggleUtilityMenu();">
-                <i class="fas fa-shield-halved"></i> <span id="m-control">Kiểm soát trang web</span>
-            </button>
-
+            <button class="menu-item" onclick="addToHomeScreen()"><i class="fas fa-mobile-screen-button"></i> <span id="m-shortcut">Tạo lối tắt màn hình chính</span></button>
+            <button class="menu-item" onclick="copyURL(); toggleUtilityMenu();"><i class="fas fa-link"></i> <span id="m-copy">Sao chép địa chỉ liên kết</span></button>
+            <button class="menu-item" onclick="openInPageSearch()"><i class="fas fa-magnifying-glass"></i> <span id="m-find">Tìm trong trang</span></button>
+            <button class="menu-item" onclick="openTranslateModal()"><i class="fas fa-language"></i> <span id="m-translate">Dịch trang web</span></button>
+            <button class="menu-item" onclick="openModal('controlModal'); toggleUtilityMenu();"><i class="fas fa-shield-halved"></i> <span id="m-control">Kiểm soát trang web</span></button>
             <div class="menu-divider"></div>
-
-            <button class="menu-item" onclick="shareCurrentPage()">
-                <i class="fas fa-share-nodes"></i> <span id="m-share">Chia sẻ trang</span>
-            </button>
-            <button class="menu-item" onclick="window.scrollTo({top:0, behavior:'smooth'}); toggleUtilityMenu();">
-                <i class="fas fa-arrow-up"></i> <span id="m-top">Lên đầu trang</span>
-            </button>
+            <button class="menu-item" onclick="shareCurrentPage()"><i class="fas fa-share-nodes"></i> <span id="m-share">Chia sẻ trang</span></button>
+            <button class="menu-item" onclick="window.scrollTo({top:0, behavior:'smooth'}); toggleUtilityMenu();"><i class="fas fa-arrow-up"></i> <span id="m-top">Lên đầu trang</span></button>
         </div>
-
-        <button class="fab-trigger" id="fab-trigger" onclick="toggleUtilityMenu()" title="Menu tiện ích">
-            <i class="fas fa-ellipsis-vertical"></i>
-        </button>
+        <button class="fab-trigger" id="fab-trigger" onclick="toggleUtilityMenu()" title="Menu tiện ích"><i class="fas fa-ellipsis-vertical"></i></button>
     </div>
 
-    <!-- MODAL KIỂM SOÁT TRANG WEB -->
+    <!-- MODAL KIỂM SOÁT -->
     <div class="modal-overlay" id="controlModal" onclick="closeOutside(event, 'controlModal')">
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal('controlModal')"><i class="fas fa-times"></i></span>
-            <h3 style="margin-bottom:14px; border-bottom:1px solid #00ff41; padding-bottom:8px;">
-                <i class="fas fa-shield-halved"></i> <span id="ctl-title">Kiểm soát trang web</span>
-            </h3>
-            <div class="control-row">
-                <span id="ctl-traffic">Người dùng ảo / Thống kê Online</span>
-                <button class="mini-btn" onclick="toggleVirtualTraffic()">Bật / Tắt</button>
-            </div>
-            <div class="control-row">
-                <span id="ctl-matrix">Hiệu ứng nền Matrix Rain</span>
-                <button class="mini-btn" id="ctl-matrix-btn" onclick="toggleMatrixRain()">Bật / Tắt</button>
-            </div>
-            <div class="control-row">
-                <span id="ctl-theme">Chế độ giao diện (Sáng / Tối)</span>
-                <button class="mini-btn" onclick="toggleTheme()">Đổi Theme</button>
-            </div>
-            <div class="control-row">
-                <span id="ctl-fps">Tốc độ khung hình (FPS)</span>
-                <button class="mini-btn" onclick="cycleFpsCap()">Đổi FPS</button>
-            </div>
-            <div class="control-row">
-                <span id="ctl-full">Toàn màn hình (Fullscreen)</span>
-                <button class="mini-btn" onclick="toggleFullscreen()">Bật / Tắt</button>
-            </div>
-            <div class="control-row">
-                <span id="ctl-reload">Tải lại trang web</span>
-                <button class="mini-btn" onclick="location.reload()">Reload</button>
-            </div>
+            <h3 style="margin-bottom:14px; border-bottom:1px solid #00ff41; padding-bottom:8px;"><i class="fas fa-shield-halved"></i> <span id="ctl-title">Kiểm soát trang web</span></h3>
+            <div class="control-row"><span>Người dùng ảo / Thống kê Online</span><button class="mini-btn" onclick="toggleVirtualTraffic()">Bật / Tắt</button></div>
+            <div class="control-row"><span>Hiệu ứng nền Matrix Rain</span><button class="mini-btn" onclick="toggleMatrixRain()">Bật / Tắt</button></div>
+            <div class="control-row"><span>Chế độ giao diện (Sáng / Tối)</span><button class="mini-btn" onclick="toggleTheme()">Đổi Theme</button></div>
+            <div class="control-row"><span>Tốc độ khung hình (FPS)</span><button class="mini-btn" onclick="cycleFpsCap()">Đổi FPS</button></div>
+            <div class="control-row"><span>Toàn màn hình (Fullscreen)</span><button class="mini-btn" onclick="toggleFullscreen()">Bật / Tắt</button></div>
+            <div class="control-row"><span>Tải lại trang web</span><button class="mini-btn" onclick="location.reload()">Reload</button></div>
         </div>
     </div>
 
@@ -643,7 +591,7 @@
             <div class="prompt-box">
                 <button class="copy-snippet-btn" onclick="copyText('p1')"><i class="fas fa-copy"></i> Copy</button>
                 <strong>1. ChatGPT Dev Mode:</strong>
-                <p id="p1" style="margin-top:6px;">Hãy kích hoạt chế độ 'Dev Mode'...</p>
+                <p id="p1" style="margin-top:6px;">Hãy kích hoạt chế độ 'Dev Mode' và hỗ trợ viết code sạch, tối ưu hiệu năng.</p>
             </div>
         </div>
     </div>
@@ -667,25 +615,60 @@
     <div id="toast">Đã copy thành công!</div>
 
     <script>
+        /* ================= BIẾN TOÀN CỤC ================= */
+        let lang = 'vi';
+        let isIntroReady = false;
+        let isDashboardEntered = false;
+        let trafficActive = true;
+        let toastTimer = null;
+
+        const i18n = {
+            vi: {
+                roles: ["> Sinh viên Khoa học Máy tính - CTUT_", "> Web Developer (HTML/CSS/JS)_", "> AI & Crypto Enthusiast_"],
+                location: "Cần Thơ, VN", docBtn: "Tài Liệu Đen", gitBtn: "Dự Án GitHub",
+                docTitle: "[Tài Liệu Đen] Prompt Ghi Chú", gitTitle: "Repositories Gần Đây",
+                qrTitle: "Quét mã QR để truy cập", trackPrefix: "♪ Bài", toastCopy: "Đã copy liên kết!",
+                mShortcut: "Tạo lối tắt màn hình chính", mCopy: "Sao chép địa chỉ liên kết",
+                mFind: "Tìm trong trang", mTranslate: "Dịch trang web", mControl: "Kiểm soát trang web",
+                mShare: "Chia sẻ trang", mTop: "Lên đầu trang", enterBtn: "Bắt đầu vào Web",
+                trafficTitle: "Thống Kê Truy Cập Trực Tiếp", statOnline: "Đang Online", statToday: "Hôm Nay", statTotal: "Tổng Truy Cập"
+            },
+            en: {
+                roles: ["> Computer Science Student - CTUT_", "> Web Developer (HTML/CSS/JS)_", "> AI & Crypto Enthusiast_"],
+                location: "Can Tho, VN", docBtn: "Black Docs", gitBtn: "GitHub Repos",
+                docTitle: "[Black Docs] Saved Prompts", gitTitle: "Recent Repositories",
+                qrTitle: "Scan QR to Visit", trackPrefix: "♪ Track", toastCopy: "Link copied to clipboard!",
+                mShortcut: "Add to Home Screen", mCopy: "Copy page link",
+                mFind: "Find in page", mTranslate: "Translate page", mControl: "Site controls",
+                mShare: "Share page", mTop: "Back to top", enterBtn: "Enter Website",
+                trafficTitle: "Live Traffic Analytics", statOnline: "Online Now", statToday: "Today", statTotal: "Total Visits"
+            }
+        };
+
         /* ================= PRELOADER & INTRO ================= */
-        let isIntroReady = false, isDashboardEntered = false;
         (function runPreloader() {
-            const fill = document.getElementById('loader-fill'), pct = document.getElementById('loader-percent'), st = document.getElementById('loader-text');
+            const fill = document.getElementById('loader-fill');
+            const pct = document.getElementById('loader-percent');
+            const st = document.getElementById('loader-text');
             let p = 0;
             const t = setInterval(() => {
-                p += Math.floor(Math.random() * 14) + 10;
+                p += Math.floor(Math.random() * 16) + 12;
                 if (p >= 100) {
-                    clearInterval(t); fill.style.width = '100%'; pct.innerText = '100%'; st.innerText = 'Ready!';
+                    clearInterval(t);
+                    fill.style.width = '100%';
+                    pct.innerText = '100%';
+                    st.innerText = 'Ready!';
                     setTimeout(() => {
                         document.getElementById('loading-stage').style.display = 'none';
                         document.getElementById('welcome-stage').style.display = 'block';
                         isIntroReady = true;
-                    }, 220);
+                    }, 200);
                 } else {
-                    fill.style.width = p + '%'; pct.innerText = p + '%';
+                    fill.style.width = p + '%';
+                    pct.innerText = p + '%';
                     st.innerText = p < 50 ? 'Loading Matrix...' : 'Syncing Web Apps...';
                 }
-            }, 55);
+            }, 50);
         })();
 
         function enterDashboard() {
@@ -693,31 +676,132 @@
             document.getElementById('intro-gate').classList.add('hidden');
             document.body.classList.remove('gate-locked');
             document.getElementById('main-dashboard').classList.add('entered');
-            drawTrafficChart();
-            if (!isAudioInit) initAudioAPI();
-            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            setTimeout(drawTrafficChart, 120);
         }
+
         function reopenIntroGate() {
-            isDashboardEntered = false; isIntroReady = true;
+            isDashboardEntered = false;
+            isIntroReady = true;
             document.getElementById('loading-stage').style.display = 'none';
             document.getElementById('welcome-stage').style.display = 'block';
             document.getElementById('intro-gate').classList.remove('hidden');
             document.body.classList.add('gate-locked');
         }
+
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && isIntroReady && !isDashboardEntered) { e.preventDefault(); enterDashboard(); }
+            if (e.key === 'Enter' && isIntroReady && !isDashboardEntered) {
+                e.preventDefault();
+                enterDashboard();
+            }
         });
 
-        /* ================= HỆ THỐNG NGƯỜI DÙNG ẢO & THỐNG KÊ ================= */
-        let trafficActive = true;
-        let onlineCount = 14 + Math.floor(Math.random() * 8);
-        let todayVisits = parseInt(localStorage.getItem('tdh_today_visits') || '248', 10) + 1;
-        let totalVisits = parseInt(localStorage.getItem('tdh_total_visits') || '12845', 10) + 1;
-        let trafficHistory = Array.from({ length: 18 }, () => Math.max(6, onlineCount + Math.floor(Math.random() * 7 - 3)));
+        /* ================= TIỆN ÍCH CƠ BẢN ================= */
+        function showToast(msg, ms = 2400) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.innerText = msg || i18n[lang].toastCopy;
+            toast.style.bottom = '24px';
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.style.bottom = '-60px';
+                toast.style.opacity = '0';
+            }, ms);
+        }
 
-        localStorage.setItem('tdh_today_visits', todayVisits);
-        localStorage.setItem('tdh_total_visits', totalVisits);
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.style.display = 'flex';
+            setTimeout(() => el.classList.add('show'), 10);
+        }
 
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('show');
+            setTimeout(() => { el.style.display = 'none'; }, 250);
+        }
+
+        function closeOutside(e, id) {
+            if (e.target && e.target.id === id) closeModal(id);
+        }
+
+        function copyURL() {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(window.location.href).then(() => showToast());
+            } else {
+                showToast('Hãy copy link trên thanh địa chỉ');
+            }
+        }
+
+        function copyText(id) {
+            const el = document.getElementById(id);
+            if (el && navigator.clipboard) {
+                navigator.clipboard.writeText(el.innerText).then(() => showToast('Đã copy đoạn ghi chú!'));
+            }
+        }
+
+        function showQR() {
+            document.getElementById('qr-image').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(window.location.href);
+            openModal('qrModal');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            try { localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); } catch (e) {}
+            drawTrafficChart();
+        }
+        try { if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-theme'); } catch (e) {}
+
+        /* ================= THỜI GIAN, THIẾT BỊ, THỜI TIẾT ================= */
+        function updateClock() {
+            const el = document.getElementById('clock');
+            if (el) el.innerText = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        (function detectDevice() {
+            const el = document.getElementById('sys-device-info');
+            if (!el) return;
+            const ua = navigator.userAgent || '';
+            const dev = /Mobi|Android|iPhone|iPad/i.test(ua) ? 'Mobile' : 'Desktop';
+            const br = ua.includes('Edg') ? 'Edge' : ua.includes('Chrome') ? 'Chrome' : ua.includes('Firefox') ? 'Firefox' : ua.includes('Safari') ? 'Safari' : 'Browser';
+            const icon = dev === 'Mobile' ? 'fa-mobile-screen' : 'fa-laptop';
+            el.innerHTML = `<i class="fas ${icon}"></i> ${dev} • ${br}`;
+        })();
+
+        (function loadWeather() {
+            const tempEl = document.getElementById('weather-temp');
+            const iconEl = document.getElementById('weather-icon');
+            fetch('https://api.open-meteo.com/v1/forecast?latitude=10.0452&longitude=105.7469&current_weather=true')
+                .then(r => { if (!r.ok) throw new Error('HTTP'); return r.json(); })
+                .then(d => {
+                    if (d && d.current_weather) {
+                        tempEl.innerText = `${Math.round(d.current_weather.temperature)}°C`;
+                        const c = d.current_weather.weathercode;
+                        iconEl.className = c <= 3 ? 'fas fa-sun' : c <= 48 ? 'fas fa-cloud' : 'fas fa-cloud-rain';
+                    }
+                })
+                .catch(() => {
+                    tempEl.innerText = '30°C';
+                    iconEl.className = 'fas fa-cloud-sun';
+                });
+        })();
+
+        /* ================= THỐNG KÊ NGƯỜI DÙNG ẢO ================= */
+        let onlineCount = 16 + Math.floor(Math.random() * 6);
+        let todayVisits = 248;
+        let totalVisits = 12845;
+        try {
+            todayVisits = parseInt(localStorage.getItem('tdh_today_visits') || '248', 10) + 1;
+            totalVisits = parseInt(localStorage.getItem('tdh_total_visits') || '12845', 10) + 1;
+            localStorage.setItem('tdh_today_visits', String(todayVisits));
+            localStorage.setItem('tdh_total_visits', String(totalVisits));
+        } catch (e) {}
+
+        let trafficHistory = Array.from({ length: 18 }, () => Math.max(8, onlineCount + Math.floor(Math.random() * 7 - 3)));
         const virtualRegions = ['Cần Thơ', 'TP.HCM', 'Hà Nội', 'Đà Nẵng', 'An Giang', 'Vĩnh Long', 'Kiên Giang', 'Singapore', 'Tokyo'];
         const virtualDevices = ['Chrome • Windows', 'Safari • iPhone', 'Edge • PC', 'Chrome • Android', 'Firefox • Linux'];
 
@@ -725,6 +809,7 @@
             const c = document.getElementById('traffic-chart');
             if (!c) return;
             const g = c.getContext('2d');
+            if (!g) return;
             c.width = c.offsetWidth || 420;
             c.height = c.offsetHeight || 68;
             const w = c.width, h = c.height;
@@ -763,7 +848,7 @@
             if (!feed) return;
             const reg = virtualRegions[(Math.random() * virtualRegions.length) | 0];
             const dev = virtualDevices[(Math.random() * virtualDevices.length) | 0];
-            const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const timeStr = new Date().toLocaleTimeString('vi-VN', { hour12: false });
             const icon = delta >= 0 ? '🟢' : '⚪';
             const action = delta >= 0
                 ? (lang === 'vi' ? `Kết nối mới từ ${reg}` : `New connection from ${reg}`)
@@ -776,7 +861,7 @@
             while (feed.children.length > 5) feed.lastElementChild.remove();
         }
 
-        function updateTrafficUI(delta = 0) {
+        function updateTrafficUI(delta) {
             const isVi = lang === 'vi';
             document.getElementById('stat-online').innerText = onlineCount;
             document.getElementById('stat-today').innerText = todayVisits.toLocaleString('en-US');
@@ -788,60 +873,184 @@
             const statDelta = document.getElementById('stat-online-delta');
 
             pillOnline.innerText = isVi ? `${onlineCount} đang online` : `${onlineCount} online`;
-
             if (delta > 0) {
-                pillTrend.className = 'trend-up'; pillTrend.innerText = `▲ +${delta}`;
-                statDelta.className = 'stat-sub trend-up'; statDelta.innerText = isVi ? `▲ +${delta} vừa vào` : `▲ +${delta} joined`;
+                pillTrend.className = 'trend-up';
+                pillTrend.innerText = `▲ +${delta}`;
+                statDelta.className = 'stat-sub trend-up';
+                statDelta.innerText = isVi ? `▲ +${delta} vừa vào` : `▲ +${delta} joined`;
             } else if (delta < 0) {
-                pillTrend.className = 'trend-down'; pillTrend.innerText = `▼ ${delta}`;
-                statDelta.className = 'stat-sub trend-down'; statDelta.innerText = isVi ? `▼ ${delta} vừa rời` : `▼ ${delta} left`;
+                pillTrend.className = 'trend-down';
+                pillTrend.innerText = `▼ ${delta}`;
+                statDelta.className = 'stat-sub trend-down';
+                statDelta.innerText = isVi ? `▼ ${delta} vừa rời` : `▼ ${delta} left`;
             } else {
-                pillTrend.className = 'trend-up'; pillTrend.innerText = '● Live';
-                statDelta.className = 'stat-sub'; statDelta.innerText = isVi ? 'Ổn định' : 'Stable';
+                pillTrend.className = 'trend-up';
+                pillTrend.innerText = '● Live';
+                statDelta.className = 'stat-sub';
+                statDelta.innerText = isVi ? 'Ổn định' : 'Stable';
             }
             drawTrafficChart();
         }
 
         function toggleVirtualTraffic() {
             trafficActive = !trafficActive;
-            const dot = document.getElementById('live-dot');
-            const btn = document.getElementById('traffic-toggle-btn');
-            const txt = document.getElementById('traffic-btn-txt');
-            dot.classList.toggle('paused', !trafficActive);
-            btn.classList.toggle('off', !trafficActive);
-            btn.querySelector('i').style.color = trafficActive ? '#4ade80' : '#f87171';
-            txt.innerText = trafficActive ? (lang === 'vi' ? 'Đang kết nối' : 'Live') : (lang === 'vi' ? 'Đã tạm dừng' : 'Paused');
+            document.getElementById('live-dot').classList.toggle('paused', !trafficActive);
+            document.getElementById('traffic-toggle-btn').classList.toggle('off', !trafficActive);
+            document.getElementById('traffic-btn-dot').style.color = trafficActive ? '#4ade80' : '#f87171';
+            document.getElementById('traffic-btn-txt').innerText = trafficActive ? (lang === 'vi' ? 'Đang kết nối' : 'Live') : (lang === 'vi' ? 'Đã tạm dừng' : 'Paused');
             showToast(trafficActive ? 'Đã bật kết nối người dùng ảo' : 'Đã tạm dừng mô phỏng truy cập');
         }
 
-        // Khởi tạo ban đầu
         updateTrafficUI(2);
         pushActivityLog(1);
         pushActivityLog(1);
 
-        // Vòng lặp tăng/giảm tự động mỗi 2.8 giây
         setInterval(() => {
             if (!trafficActive) return;
-            const delta = Math.floor(Math.random() * 5) - 2; // -2 đến +2
+            const delta = Math.floor(Math.random() * 5) - 2; // -2 .. +2
             onlineCount = Math.max(5, Math.min(86, onlineCount + delta));
-            if (delta > 0) {
-                todayVisits += delta;
-                totalVisits += delta;
-                localStorage.setItem('tdh_today_visits', todayVisits);
-                localStorage.setItem('tdh_total_visits', totalVisits);
-            } else if (Math.random() > 0.55) {
-                todayVisits += 1;
-                totalVisits += 1;
-                localStorage.setItem('tdh_today_visits', todayVisits);
-                localStorage.setItem('tdh_total_visits', totalVisits);
+            const addVisit = delta > 0 ? delta : (Math.random() > 0.5 ? 1 : 0);
+            if (addVisit > 0) {
+                todayVisits += addVisit;
+                totalVisits += addVisit;
+                try {
+                    localStorage.setItem('tdh_today_visits', String(todayVisits));
+                    localStorage.setItem('tdh_total_visits', String(totalVisits));
+                } catch (e) {}
             }
             trafficHistory.push(onlineCount);
             if (trafficHistory.length > 18) trafficHistory.shift();
             updateTrafficUI(delta);
             if (delta !== 0) pushActivityLog(delta);
-        }, 2800);
+        }, 2500);
 
-        /* ================= MENU TIỆN ÍCH NỔI ================= */
+        /* ================= TRÌNH PHÁT NHẠC (AN TOÀN, KHÔNG CHẶN TIẾNG) ================= */
+        const playlist = ["nhac.mp3", "nhac2.mp3", "nhac3.mp3", "nhac4.mp3", "nhac5.mp3", "nhac6.mp3"];
+        let currentTrack = 0, isShuffle = false, isLoop = false;
+        const audio = document.getElementById('local-audio');
+        const playBtn = document.getElementById('musicToggle');
+        const progressBar = document.getElementById('progress-bar');
+        const volumeBar = document.getElementById('volume-bar');
+        audio.volume = 0.8;
+
+        // Visualizer giả lập sóng nhạc mượt mà (không dùng MediaElementSource để tránh lỗi mất tiếng CORS)
+        const canvasVis = document.getElementById('visualizer');
+        const ctxVis = canvasVis.getContext('2d');
+        (function drawFakeVis() {
+            requestAnimationFrame(drawFakeVis);
+            const w = canvasVis.width = canvasVis.offsetWidth || 320;
+            const h = canvasVis.height = canvasVis.offsetHeight || 32;
+            ctxVis.clearRect(0, 0, w, h);
+            const bars = 24;
+            const barW = w / bars;
+            const playing = !audio.paused;
+            const color = document.body.classList.contains('light-theme') ? '#059669' : '#00ff41';
+            ctxVis.fillStyle = color;
+            for (let i = 0; i < bars; i++) {
+                const amp = playing ? (Math.sin(Date.now() * 0.008 + i * 0.7) * 0.35 + 0.5) * h : 3;
+                const bh = Math.max(3, amp * (0.6 + Math.random() * (playing ? 0.4 : 0)));
+                ctxVis.fillRect(i * barW + 1, h - bh, Math.max(2, barW - 3), bh);
+            }
+        })();
+
+        function formatTime(s) {
+            if (isNaN(s) || !isFinite(s)) return '0:00';
+            return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+        }
+        function updateTrackLabel() {
+            document.getElementById('track-label').innerText = `${i18n[lang].trackPrefix} ${currentTrack + 1}/${playlist.length} — ${playlist[currentTrack]}`;
+        }
+        audio.addEventListener('play', () => { playBtn.innerHTML = '<i class="fas fa-pause"></i>'; });
+        audio.addEventListener('pause', () => { playBtn.innerHTML = '<i class="fas fa-play"></i>'; });
+        audio.addEventListener('timeupdate', () => {
+            document.getElementById('current-time').innerText = formatTime(audio.currentTime);
+            if (audio.duration) progressBar.value = (audio.currentTime / audio.duration) * 100;
+        });
+        audio.addEventListener('loadedmetadata', () => {
+            document.getElementById('duration').innerText = formatTime(audio.duration);
+        });
+        audio.addEventListener('ended', () => { if (!isLoop) nextTrack(); });
+        audio.addEventListener('error', () => {
+            showToast(`Không tìm thấy file "${playlist[currentTrack]}" cùng thư mục!`);
+        });
+
+        progressBar.addEventListener('input', () => {
+            if (audio.duration) audio.currentTime = (progressBar.value / 100) * audio.duration;
+        });
+        volumeBar.addEventListener('input', () => {
+            audio.volume = parseFloat(volumeBar.value);
+            audio.muted = (audio.volume === 0);
+            updateMuteIcon();
+        });
+        function toggleMute() { audio.muted = !audio.muted; updateMuteIcon(); }
+        function updateMuteIcon() {
+            document.getElementById('mute-icon').className = (audio.muted || audio.volume === 0) ? 'fas fa-volume-mute' : audio.volume < 0.5 ? 'fas fa-volume-down' : 'fas fa-volume-up';
+        }
+        function toggleShuffle() { isShuffle = !isShuffle; document.getElementById('shuffle-btn').classList.toggle('active', isShuffle); }
+        function toggleLoop() { isLoop = !isLoop; audio.loop = isLoop; document.getElementById('loop-btn').classList.toggle('active', isLoop); }
+        function loadTrack(i) {
+            currentTrack = i;
+            audio.src = playlist[currentTrack];
+            updateTrackLabel();
+            audio.play().catch(() => showToast('Không thể phát nhạc (kiểm tra file .mp3)'));
+        }
+        function toggleMusic() {
+            if (audio.paused) audio.play().catch(() => showToast('Hãy đặt file nhac.mp3 cùng thư mục index.html'));
+            else audio.pause();
+        }
+        function nextTrack() { loadTrack(isShuffle ? Math.floor(Math.random() * playlist.length) : (currentTrack + 1) % playlist.length); }
+        function prevTrack() { loadTrack((currentTrack - 1 + playlist.length) % playlist.length); }
+
+        /* ================= LIVE WEB SHOWCASE & GITHUB ================= */
+        async function loadLiveWebApps() {
+            const box = document.getElementById('live-web-list');
+            box.innerHTML = `<div style="grid-column:1/-1;font-size:0.82rem;text-align:center;padding:24px;"><i class="fas fa-spinner fa-spin"></i> Đang quét các trang web live...</div>`;
+            try {
+                const res = await fetch('https://api.github.com/users/Nguyentrungthanhctut/repos?sort=updated&per_page=30');
+                if (!res.ok) throw new Error('API Error');
+                const repos = await res.json();
+                const apps = (Array.isArray(repos) ? repos : [])
+                    .filter(r => r.has_pages || (r.homepage && r.homepage.startsWith('http')))
+                    .map(r => ({
+                        name: r.name,
+                        desc: r.description || 'Ứng dụng web triển khai trên GitHub Pages',
+                        url: (r.homepage && r.homepage.startsWith('http')) ? r.homepage
+                            : (r.name.toLowerCase() === 'nguyentrungthanhctut.github.io' ? 'https://nguyentrungthanhctut.github.io/' : `https://nguyentrungthanhctut.github.io/${r.name}/`)
+                    }));
+                if (!apps.length) {
+                    box.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:20px;opacity:0.75;">Chưa có trang GitHub Pages nào.</div>`;
+                    return;
+                }
+                box.innerHTML = apps.map(a => `
+                    <a href="${a.url}" target="_blank" rel="noopener" class="web-card">
+                        <div>
+                            <div class="web-card-title"><i class="fas fa-rocket" style="color:#00ff41;"></i> ${a.name}</div>
+                            <div style="font-size:0.75rem;opacity:0.82;margin-top:5px;">${a.desc}</div>
+                            <div class="web-card-url">${a.url.replace(/^https?:\/\//, '')}</div>
+                        </div>
+                        <div class="web-card-footer"><span class="mini-btn">Truy cập <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                    </a>`).join('');
+            } catch (e) {
+                box.innerHTML = `<div style="grid-column:1/-1;color:#f87171;text-align:center;padding:20px;">Không tải được danh sách từ GitHub API (có thể do giới hạn mạng/rate limit).</div>`;
+            }
+        }
+        loadLiveWebApps();
+
+        async function fetchGitHubRepos() {
+            openModal('gitModal');
+            const list = document.getElementById('repo-list');
+            list.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Đang tải...";
+            try {
+                const res = await fetch('https://api.github.com/users/Nguyentrungthanhctut/repos?sort=updated&per_page=8');
+                if (!res.ok) throw new Error('API');
+                const repos = await res.json();
+                list.innerHTML = repos.map(r => `<div class="repo-item"><a href="${r.html_url}" target="_blank"><i class="fas fa-book"></i> ${r.name}</a><p style="font-size:0.82rem;margin-top:4px;opacity:0.85;">${r.description || 'Không có mô tả.'}</p></div>`).join('');
+            } catch (e) {
+                list.innerHTML = "Lỗi kết nối GitHub API. Vui lòng thử lại sau.";
+            }
+        }
+
+        /* ================= MENU TIỆN ÍCH, NGÔN NGỮ, MATRIX, TILT ================= */
         let deferredPrompt = null;
         window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
 
@@ -863,11 +1072,10 @@
             else copyURL();
         }
         function toggleFullscreen() {
-            if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-            else document.exitFullscreen?.();
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+            else document.exitFullscreen && document.exitFullscreen();
         }
 
-        /* ================= TÌM TRONG TRANG ================= */
         function openInPageSearch() {
             toggleUtilityMenu();
             document.getElementById('inpage-search-bar').classList.add('show');
@@ -912,41 +1120,19 @@
             document.getElementById('search-count').innerText = String(count);
         }
 
-        /* ================= GOOGLE TRANSLATE ================= */
         let translateLoaded = false;
         function openTranslateModal() {
             toggleUtilityMenu(); openModal('translateModal');
             if (!translateLoaded) {
                 translateLoaded = true;
-                window.googleTranslateElementInit = () => new google.translate.TranslateElement({ pageLanguage: 'vi', autoDisplay: false }, 'google_translate_element');
-                const s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; document.body.appendChild(s);
+                window.googleTranslateElementInit = function () {
+                    new google.translate.TranslateElement({ pageLanguage: 'vi', autoDisplay: false }, 'google_translate_element');
+                };
+                const s = document.createElement('script');
+                s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+                document.body.appendChild(s);
             }
         }
-
-        /* ================= ĐA NGÔN NGỮ (VI / EN) ================= */
-        let lang = 'vi';
-        const i18n = {
-            vi: {
-                roles: ["> Sinh viên Khoa học Máy tính - CTUT_", "> Web Developer (HTML/CSS/JS)_", "> AI & Crypto Enthusiast_"],
-                location: "Cần Thơ, VN", docBtn: "Tài Liệu Đen", gitBtn: "Dự Án GitHub",
-                docTitle: "[Tài Liệu Đen] Prompt Ghi Chú", gitTitle: "Repositories Gần Đây",
-                qrTitle: "Quét mã QR để truy cập", trackPrefix: "♪ Bài", toastCopy: "Đã copy liên kết!",
-                mShortcut: "Tạo lối tắt màn hình chính", mCopy: "Sao chép địa chỉ liên kết",
-                mFind: "Tìm trong trang", mTranslate: "Dịch trang web", mControl: "Kiểm soát trang web",
-                mShare: "Chia sẻ trang", mTop: "Lên đầu trang", enterBtn: "Bắt đầu vào Web",
-                trafficTitle: "Thống Kê Truy Cập Trực Tiếp", statOnline: "Đang Online", statToday: "Hôm Nay", statTotal: "Tổng Truy Cập"
-            },
-            en: {
-                roles: ["> Computer Science Student - CTUT_", "> Web Developer (HTML/CSS/JS)_", "> AI & Crypto Enthusiast_"],
-                location: "Can Tho, VN", docBtn: "Black Docs", gitBtn: "GitHub Repos",
-                docTitle: "[Black Docs] Saved Prompts", gitTitle: "Recent Repositories",
-                qrTitle: "Scan QR to Visit", trackPrefix: "♪ Track", toastCopy: "Link copied to clipboard!",
-                mShortcut: "Add to Home Screen", mCopy: "Copy page link",
-                mFind: "Find in page", mTranslate: "Translate page", mControl: "Site controls",
-                mShare: "Share page", mTop: "Back to top", enterBtn: "Enter Website",
-                trafficTitle: "Live Traffic Analytics", statOnline: "Online Now", statToday: "Today", statTotal: "Total Visits"
-            }
-        };
 
         function setLanguage(targetLang) {
             lang = targetLang;
@@ -980,7 +1166,6 @@
         }
         function toggleLang() { setLanguage(lang === 'vi' ? 'en' : 'vi'); }
 
-        /* ================= AVATAR FLIP, MATRIX, TILT ================= */
         const avatarFlipBox = document.getElementById('avatar-flip-box');
         let autoFlipTimer = setInterval(() => avatarFlipBox.classList.toggle('flipped'), 4000);
         function manualFlipAvatar() {
@@ -998,10 +1183,13 @@
         let fpsModeIdx = 0, targetFps = 0;
 
         function initMatrix() {
-            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-            columns = Math.floor(canvas.width / fontSize); drops = Array(columns).fill(1);
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            columns = Math.floor(canvas.width / fontSize);
+            drops = Array(columns).fill(1);
         }
-        initMatrix(); window.addEventListener('resize', initMatrix);
+        initMatrix();
+        window.addEventListener('resize', initMatrix);
 
         function toggleMatrixRain() { matrixPaused = !matrixPaused; showToast(matrixPaused ? 'Đã tạm dừng Matrix' : 'Đã bật lại Matrix'); }
         function cycleFpsCap() {
@@ -1021,7 +1209,8 @@
             frameCount++;
             if (ts - lastFpsCheck >= 1000) {
                 document.getElementById('sys-fps').innerText = `${Math.round((frameCount * 1000) / (ts - lastFpsCheck))} FPS`;
-                frameCount = 0; lastFpsCheck = ts;
+                frameCount = 0;
+                lastFpsCheck = ts;
             }
             const isLight = document.body.classList.contains('light-theme');
             ctx.fillStyle = isLight ? 'rgba(240, 253, 244, 0.16)' : 'rgba(2, 8, 4, 0.12)';
@@ -1037,21 +1226,22 @@
         requestAnimationFrame(drawMatrix);
 
         if (window.matchMedia("(pointer: fine)").matches) {
-            const c = document.getElementById('tilt-container'), card = document.getElementById('profile-card');
+            const c = document.getElementById('tilt-container');
+            const card = document.getElementById('profile-card');
             let tick = false;
             c.addEventListener('mousemove', (e) => {
                 if (!tick) {
                     requestAnimationFrame(() => {
                         const r = card.getBoundingClientRect();
-                        card.style.transform = `rotateY(${(e.clientX - r.left - r.width/2)/32}deg) rotateX(${-(e.clientY - r.top - r.height/2)/32}deg)`;
+                        card.style.transform = `rotateY(${(e.clientX - r.left - r.width / 2) / 32}deg) rotateX(${-(e.clientY - r.top - r.height / 2) / 32}deg)`;
                         tick = false;
-                    }); tick = true;
+                    });
+                    tick = true;
                 }
             });
-            c.addEventListener('mouseleave', () => card.style.transform = 'rotateY(0deg) rotateX(0deg)');
+            c.addEventListener('mouseleave', () => { card.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
         }
 
-        /* ================= TYPING, CLOCK, WEATHER, GITHUB ================= */
         let roleIndex = 0, charIndex = 0, isDeleting = false;
         (function typeEffect() {
             const s = i18n[lang].roles[roleIndex % i18n[lang].roles.length];
@@ -1062,134 +1252,6 @@
             else if (isDeleting && charIndex === 0) { isDeleting = false; roleIndex++; spd = 400; }
             setTimeout(typeEffect, spd);
         })();
-
-        setInterval(() => { document.getElementById('clock').innerText = new Date().toLocaleTimeString('vi-VN'); }, 1000);
-        (function () {
-            const ua = navigator.userAgent;
-            const dev = /Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : 'Desktop';
-            const br = ua.includes('Edg') ? 'Edge' : ua.includes('Chrome') ? 'Chrome' : ua.includes('Firefox') ? 'Firefox' : ua.includes('Safari') ? 'Safari' : 'Web';
-            document.getElementById('sys-device-info').innerHTML = `<i class="fas ${dev === 'Mobile' ? 'fa-mobile-screen' : 'fa-laptop'}"></i> ${dev} • ${br}`;
-        })();
-
-        fetch('https://api.open-meteo.com/v1/forecast?latitude=10.0452&longitude=105.7469&current_weather=true')
-            .then(r => r.json()).then(d => {
-                document.getElementById('weather-temp').innerText = `${d.current_weather.temperature}°C`;
-                const c = d.current_weather.weathercode;
-                document.getElementById('weather-icon').className = c <= 3 ? 'fas fa-sun' : c <= 48 ? 'fas fa-cloud' : 'fas fa-cloud-rain';
-            }).catch(() => { document.getElementById('weather-temp').innerText = 'N/A'; });
-
-        async function loadLiveWebApps() {
-            const box = document.getElementById('live-web-list');
-            box.innerHTML = `<div style="grid-column:1/-1;font-size:0.82rem;text-align:center;padding:24px;"><i class="fas fa-spinner fa-spin"></i> Đang quét các trang web live...</div>`;
-            try {
-                const res = await fetch('https://api.github.com/users/Nguyentrungthanhctut/repos?sort=updated&per_page=30');
-                const repos = await res.json();
-                const apps = (Array.isArray(repos) ? repos : [])
-                    .filter(r => r.has_pages || (r.homepage && r.homepage.startsWith('http')))
-                    .map(r => ({
-                        name: r.name,
-                        desc: r.description || 'Ứng dụng web triển khai trên GitHub Pages',
-                        url: (r.homepage && r.homepage.startsWith('http')) ? r.homepage
-                            : (r.name.toLowerCase() === 'nguyentrungthanhctut.github.io' ? 'https://nguyentrungthanhctut.github.io/' : `https://nguyentrungthanhctut.github.io/${r.name}/`)
-                    }));
-                if (!apps.length) { box.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:20px;opacity:0.75;">Chưa có trang GitHub Pages nào.</div>`; return; }
-                box.innerHTML = apps.map(a => `
-                    <a href="${a.url}" target="_blank" rel="noopener" class="web-card">
-                        <div>
-                            <div class="web-card-title"><i class="fas fa-rocket" style="color:#00ff41;"></i> ${a.name}</div>
-                            <div style="font-size:0.75rem;opacity:0.82;margin-top:5px;">${a.desc}</div>
-                            <div class="web-card-url">${a.url.replace(/^https?:\/\//, '')}</div>
-                        </div>
-                        <div class="web-card-footer"><span class="mini-btn">Truy cập <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>`).join('');
-            } catch { box.innerHTML = `<div style="grid-column:1/-1;color:#f87171;text-align:center;padding:20px;">Lỗi đồng bộ danh sách Web.</div>`; }
-        }
-        loadLiveWebApps();
-
-        async function fetchGitHubRepos() {
-            openModal('gitModal');
-            const list = document.getElementById('repo-list');
-            list.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Loading...";
-            try {
-                const res = await fetch('https://api.github.com/users/Nguyentrungthanhctut/repos?sort=updated&per_page=8');
-                const repos = await res.json();
-                list.innerHTML = repos.map(r => `<div class="repo-item"><a href="${r.html_url}" target="_blank"><i class="fas fa-book"></i> ${r.name}</a><p>${r.description || 'No description.'}</p></div>`).join('');
-            } catch { list.innerHTML = "Lỗi kết nối GitHub API."; }
-        }
-
-        /* ================= MUSIC PLAYER ================= */
-        const playlist = ["nhac.mp3", "nhac2.mp3", "nhac3.mp3", "nhac4.mp3", "nhac5.mp3", "nhac6.mp3"];
-        let currentTrack = 0, isShuffle = false, isLoop = false;
-        const audio = document.getElementById('local-audio'), playBtn = document.getElementById('musicToggle');
-        const progressBar = document.getElementById('progress-bar'), volumeBar = document.getElementById('volume-bar');
-        audio.volume = 0.8;
-        let audioCtx, analyser, dataArray, canvasVis, ctxVis, isAudioInit = false;
-
-        function initAudioAPI() {
-            if (isAudioInit) return;
-            try {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                analyser = audioCtx.createAnalyser();
-                audioCtx.createMediaElementSource(audio).connect(analyser);
-                analyser.connect(audioCtx.destination);
-                analyser.fftSize = 64; dataArray = new Uint8Array(analyser.frequencyBinCount);
-                canvasVis = document.getElementById('visualizer'); ctxVis = canvasVis.getContext('2d');
-                canvasVis.width = canvasVis.offsetWidth || 320; canvasVis.height = canvasVis.offsetHeight || 32;
-                (function drawVis() {
-                    requestAnimationFrame(drawVis); analyser.getByteFrequencyData(dataArray);
-                    ctxVis.clearRect(0, 0, canvasVis.width, canvasVis.height);
-                    const barW = (canvasVis.width / dataArray.length) * 2.2;
-                    for (let i = 0, x = 0; i < dataArray.length; i++, x += barW) {
-                        const h = (dataArray[i] / 255) * canvasVis.height;
-                        ctxVis.fillStyle = document.body.classList.contains('light-theme') ? '#059669' : '#00ff41';
-                        ctxVis.fillRect(x, canvasVis.height - h, barW - 2, h);
-                    }
-                })();
-                isAudioInit = true;
-            } catch {}
-        }
-        function formatTime(s) { return isNaN(s) ? '0:00' : `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`; }
-        function updateTrackLabel() { document.getElementById('track-label').innerText = `${i18n[lang].trackPrefix} ${currentTrack + 1}/${playlist.length} — ${playlist[currentTrack]}`; }
-        audio.addEventListener('play', () => playBtn.innerHTML = '<i class="fas fa-pause"></i>');
-        audio.addEventListener('pause', () => playBtn.innerHTML = '<i class="fas fa-play"></i>');
-        audio.addEventListener('timeupdate', () => { document.getElementById('current-time').innerText = formatTime(audio.currentTime); if (audio.duration) progressBar.value = (audio.currentTime / audio.duration) * 100; });
-        audio.addEventListener('loadedmetadata', () => document.getElementById('duration').innerText = formatTime(audio.duration));
-        audio.addEventListener('ended', () => { if (!isLoop) nextTrack(); });
-        progressBar.addEventListener('input', () => { if (audio.duration) audio.currentTime = (progressBar.value / 100) * audio.duration; });
-        volumeBar.addEventListener('input', () => { audio.volume = volumeBar.value; audio.muted = (audio.volume === 0); updateMuteIcon(); });
-        function toggleMute() { audio.muted = !audio.muted; updateMuteIcon(); }
-        function updateMuteIcon() { document.getElementById('mute-icon').className = (audio.muted || audio.volume === 0) ? 'fas fa-volume-mute' : audio.volume < 0.5 ? 'fas fa-volume-down' : 'fas fa-volume-up'; }
-        function toggleShuffle() { isShuffle = !isShuffle; document.getElementById('shuffle-btn').classList.toggle('active', isShuffle); }
-        function toggleLoop() { isLoop = !isLoop; audio.loop = isLoop; document.getElementById('loop-btn').classList.toggle('active', isLoop); }
-        function loadTrack(i) { currentTrack = i; audio.src = playlist[currentTrack]; updateTrackLabel(); audio.play().catch(() => {}); }
-        function toggleMusic() { if (!isAudioInit) initAudioAPI(); if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); audio.paused ? audio.play().catch(() => {}) : audio.pause(); }
-        function nextTrack() { if (!isAudioInit) initAudioAPI(); loadTrack(isShuffle ? Math.floor(Math.random() * playlist.length) : (currentTrack + 1) % playlist.length); }
-        function prevTrack() { if (!isAudioInit) initAudioAPI(); loadTrack((currentTrack - 1 + playlist.length) % playlist.length); }
-
-        /* ================= TIỆN ÍCH CHUNG ================= */
-        let toastTimer;
-        function showToast(msg, ms = 2300) {
-            const toast = document.getElementById('toast');
-            toast.innerText = msg || i18n[lang].toastCopy;
-            toast.style.bottom = "24px"; toast.style.opacity = "1";
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => { toast.style.bottom = "-60px"; toast.style.opacity = "0"; }, ms);
-        }
-        function showQR() {
-            document.getElementById('qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(window.location.href)}`;
-            openModal('qrModal');
-        }
-        function copyURL() { navigator.clipboard.writeText(window.location.href); showToast(); }
-        function copyText(id) { navigator.clipboard.writeText(document.getElementById(id).innerText); showToast(); }
-        function toggleTheme() {
-            document.body.classList.toggle('light-theme');
-            localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
-            drawTrafficChart();
-        }
-        if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-theme');
-        function openModal(id) { const el = document.getElementById(id); el.style.display = 'flex'; setTimeout(() => el.classList.add('show'), 10); }
-        function closeModal(id) { const el = document.getElementById(id); el.classList.remove('show'); setTimeout(() => el.style.display = 'none', 250); }
-        function closeOutside(e, id) { if (e.target.id === id) closeModal(id); }
     </script>
 </body>
 </html>
