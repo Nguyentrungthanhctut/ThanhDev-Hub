@@ -42,14 +42,7 @@
         ::-webkit-scrollbar-thumb { background: rgba(0, 255, 65, 0.4); border-radius: 10px; }
         body.light-theme ::-webkit-scrollbar-thumb { background: rgba(5, 150, 105, 0.4); }
 
-        /* Highlight kết quả tìm trong trang */
-        mark.hub-highlight {
-            background: #facc15;
-            color: #000;
-            padding: 0 2px;
-            border-radius: 4px;
-            font-weight: 700;
-        }
+        mark.hub-highlight { background: #facc15; color: #000; padding: 0 2px; border-radius: 4px; font-weight: 700; }
 
         /* ================= WELCOME BIO & LOADING SCREEN ================= */
         #intro-gate {
@@ -105,12 +98,14 @@
         .hub-container {
             position: relative; z-index: 1;
             display: grid; grid-template-columns: minmax(340px, 430px) minmax(320px, 1fr);
-            gap: 22px; width: 100%; max-width: 1020px; align-items: start;
+            gap: 22px; width: 100%; max-width: 1080px; align-items: start;
             opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
         }
         .hub-container.entered { opacity: 1; transform: translateY(0); }
 
-        @media (max-width: 860px) {
+        .right-stack { display: flex; flex-direction: column; gap: 18px; width: 100%; }
+
+        @media (max-width: 880px) {
             body { align-items: flex-start; padding: 16px 12px 92px; }
             .hub-container { grid-template-columns: 1fr; max-width: 480px; gap: 16px; }
         }
@@ -143,11 +138,34 @@
         .avatar-face { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; backface-visibility: hidden; border: 3px solid #00ff41; }
         body.light-theme .avatar-face { border-color: #059669; }
         .avatar-back { transform: rotateY(180deg); background: #08120c; }
-        .status-dot { position: absolute; bottom: 7px; right: 7px; width: 15px; height: 15px; background: #00ff41; border: 2px solid #0a140e; border-radius: 50%; z-index: 5; }
+        .status-dot { position: absolute; bottom: 7px; right: 7px; width: 15px; height: 15px; background: #00ff41; border: 2px solid #0a140e; border-radius: 50%; z-index: 5; animation: pulseDot 1.8s infinite; }
+
+        @keyframes pulseDot {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(0, 255, 65, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0); }
+        }
 
         .name { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; transform: translateZ(25px); }
-        .bio { font-size: 0.88rem; color: #00ff41; margin-bottom: 14px; font-family: monospace; min-height: 20px; transform: translateZ(25px); }
+        .bio { font-size: 0.88rem; color: #00ff41; margin-bottom: 12px; font-family: monospace; min-height: 20px; transform: translateZ(25px); }
         body.light-theme .bio { color: #059669; font-weight: 600; }
+
+        /* Live Online Pill trên Profile Card */
+        .online-connect-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 5px 13px; border-radius: 20px; margin-bottom: 12px;
+            background: rgba(0, 255, 65, 0.12); border: 1px solid rgba(0, 255, 65, 0.4);
+            font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+            font-family: monospace;
+        }
+        body.light-theme .online-connect-pill { background: rgba(5, 150, 105, 0.1); border-color: rgba(5, 150, 105, 0.35); color: #065f46; }
+        .online-connect-pill:hover { transform: scale(1.04); background: rgba(0, 255, 65, 0.22); }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff41; animation: pulseDot 1.6s infinite; display: inline-block; }
+        .live-dot.paused { background: #ef4444; animation: none; }
+        .trend-up { color: #4ade80; }
+        .trend-down { color: #f87171; }
+        body.light-theme .trend-up { color: #059669; }
+        body.light-theme .trend-down { color: #dc2626; }
 
         .info-row {
             display: flex; justify-content: center; align-items: center; gap: 8px;
@@ -195,27 +213,64 @@
         .social-links a:hover { transform: translateY(-3px); background: #00ff41; color: #000; }
         .copyright { font-size: 0.72rem; opacity: 0.65; }
 
-        /* ================= RIGHT PANEL: LIVE WEB SHOWCASE ================= */
+        /* ================= RIGHT PANELS (ANALYTICS + SHOWCASE) ================= */
         .showcase-panel {
             background: rgba(8, 18, 12, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(0, 255, 65, 0.35); border-radius: 26px; padding: 22px;
+            border: 1px solid rgba(0, 255, 65, 0.35); border-radius: 26px; padding: 20px 22px;
             box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8); width: 100%;
         }
         body.light-theme .showcase-panel { background: rgba(255, 255, 255, 0.92); border-color: rgba(5, 150, 105, 0.35); }
         .panel-header {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 1rem; font-weight: 800; color: #00ff41;
-            border-bottom: 1px solid rgba(0, 255, 65, 0.22); padding-bottom: 12px; margin-bottom: 16px;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+            font-size: 0.96rem; font-weight: 800; color: #00ff41;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.22); padding-bottom: 11px; margin-bottom: 14px;
         }
         body.light-theme .panel-header { color: #059669; }
         .mini-btn {
             background: rgba(0, 255, 65, 0.14); border: 1px solid rgba(0, 255, 65, 0.35);
-            color: inherit; padding: 6px 12px; border-radius: 12px; font-size: 0.74rem;
+            color: inherit; padding: 5px 11px; border-radius: 12px; font-size: 0.72rem;
             font-weight: 700; cursor: pointer; transition: 0.2s; text-decoration: none;
             display: inline-flex; align-items: center; gap: 5px;
         }
         .mini-btn:hover { background: #00ff41; color: #000; }
-        .web-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-height: 460px; overflow-y: auto; padding-right: 4px; }
+        .mini-btn.off { border-color: rgba(248, 113, 113, 0.5); color: #f87171; background: rgba(248, 113, 113, 0.1); }
+
+        /* Grid thống kê ảo */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px;
+        }
+        @media (max-width: 520px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        .stat-box {
+            background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(0, 255, 65, 0.2);
+            border-radius: 14px; padding: 11px 10px; text-align: center;
+        }
+        body.light-theme .stat-box { background: rgba(240, 253, 244, 0.9); border-color: rgba(5, 150, 105, 0.22); }
+        .stat-label { font-size: 0.68rem; opacity: 0.75; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .stat-val { font-size: 1.15rem; font-weight: 800; font-family: monospace; color: #00ff41; }
+        body.light-theme .stat-val { color: #059669; }
+        .stat-sub { font-size: 0.66rem; margin-top: 2px; font-family: monospace; opacity: 0.85; }
+
+        /* Biểu đồ đường Sparkline */
+        .sparkline-wrap {
+            background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(0, 255, 65, 0.18);
+            border-radius: 14px; padding: 8px 10px; margin-bottom: 12px;
+        }
+        body.light-theme .sparkline-wrap { background: rgba(240, 253, 244, 0.8); }
+        #traffic-chart { width: 100%; height: 68px; display: block; }
+
+        /* Live feed hoạt động ảo */
+        .activity-feed {
+            display: flex; flex-direction: column; gap: 6px; max-height: 112px; overflow-y: auto; padding-right: 4px;
+        }
+        .feed-item {
+            font-size: 0.73rem; font-family: monospace; padding: 6px 10px; border-radius: 10px;
+            background: rgba(0, 255, 65, 0.07); border-left: 3px solid #00ff41;
+            display: flex; justify-content: space-between; gap: 8px; animation: fadeInFeed 0.28s ease;
+        }
+        body.light-theme .feed-item { background: rgba(5, 150, 105, 0.08); border-left-color: #059669; }
+        @keyframes fadeInFeed { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+
+        .web-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
         .web-card {
             background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(0, 255, 65, 0.22); border-radius: 16px;
             padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
@@ -227,7 +282,7 @@
         .web-card-url { font-size: 0.72rem; opacity: 0.72; font-family: monospace; word-break: break-all; margin-top: 4px; }
         .web-card-footer { display: flex; justify-content: flex-end; }
         .sys-bar {
-            margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(0, 255, 65, 0.22);
+            margin-top: 14px; padding-top: 11px; border-top: 1px dashed rgba(0, 255, 65, 0.22);
             display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-family: monospace; opacity: 0.82; flex-wrap: wrap; gap: 8px;
         }
         .fps-pill {
@@ -236,7 +291,7 @@
         }
         body.light-theme .fps-pill { color: #059669; }
 
-        /* ================= FLOATING UTILITY MENU (MỚI) ================= */
+        /* ================= FLOATING UTILITY MENU ================= */
         .fab-wrapper {
             position: fixed; bottom: 20px; right: 20px; z-index: 1500;
             display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
@@ -286,7 +341,6 @@
         .lang-pill.active { background: #00ff41; color: #000; border-color: #00ff41; }
         body.light-theme .lang-pill.active { background: #059669; color: #fff; border-color: #059669; }
 
-        /* Thanh tìm trong trang */
         #inpage-search-bar {
             display: none; position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
             z-index: 1600; width: min(440px, calc(100vw - 24px));
@@ -296,9 +350,7 @@
         }
         body.light-theme #inpage-search-bar { background: #fff; border-color: #059669; color: #1e293b; }
         #inpage-search-bar.show { display: flex; }
-        #inpage-search-input {
-            flex: 1; background: transparent; border: none; outline: none; color: inherit; font-size: 0.88rem;
-        }
+        #inpage-search-input { flex: 1; background: transparent; border: none; outline: none; color: inherit; font-size: 0.88rem; }
 
         /* ================= MODALS & TOAST ================= */
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(6px); z-index: 1800; justify-content: center; align-items: center; opacity: 0; transition: 0.25s; padding: 15px; }
@@ -349,6 +401,7 @@
 
     <!-- NỘI DUNG CHÍNH 2 CỘT -->
     <div class="hub-container" id="main-dashboard">
+        <!-- CỘT TRÁI: PROFILE CARD 3D -->
         <div class="card-container" id="tilt-container">
             <div class="profile-card" id="profile-card">
                 <div class="tools-left">
@@ -371,6 +424,15 @@
 
                 <div class="name">Nguyễn Trung Thành</div>
                 <div class="bio" id="typing-text">> </div>
+
+                <!-- Nút đang Online kết nối (bấm để bật/tắt mô phỏng) -->
+                <div>
+                    <button class="online-connect-pill" id="online-pill-btn" onclick="toggleVirtualTraffic()" title="Bấm để bật/tắt kết nối người dùng ảo">
+                        <span class="live-dot" id="live-dot"></span>
+                        <span id="pill-online-text">14 đang online</span>
+                        <span id="pill-trend" class="trend-up">▲ +2</span>
+                    </button>
+                </div>
 
                 <div class="info-row">
                     <div><i class="fas fa-map-marker-alt"></i> <span id="location">Cần Thơ, VN</span></div>
@@ -419,24 +481,67 @@
             </div>
         </div>
 
-        <section class="showcase-panel">
-            <div class="panel-header">
-                <span><i class="fas fa-globe"></i> <span id="txt-showcase">Live Web Showcase</span></span>
-                <button class="mini-btn" onclick="loadLiveWebApps()"><i class="fas fa-sync-alt"></i> Sync</button>
-            </div>
-            <div class="web-grid" id="live-web-list">
-                <div style="grid-column:1/-1; font-size:0.82rem; opacity:0.78; text-align:center; padding:24px;">
-                    <i class="fas fa-spinner fa-spin"></i> Đang quét các trang web live từ GitHub...
+        <!-- CỘT PHẢI: THỐNG KÊ ẢO + LIVE WEB SHOWCASE -->
+        <div class="right-stack">
+            <!-- BẢNG THỐNG KÊ LƯU LƯỢNG TRUY CẬP ẢO -->
+            <section class="showcase-panel">
+                <div class="panel-header">
+                    <span><i class="fas fa-chart-line"></i> <span id="txt-traffic-title">Thống Kê Truy Cập Trực Tiếp</span></span>
+                    <button class="mini-btn" id="traffic-toggle-btn" onclick="toggleVirtualTraffic()">
+                        <i class="fas fa-circle" style="color:#4ade80; font-size:0.55rem;"></i> <span id="traffic-btn-txt">Đang kết nối</span>
+                    </button>
                 </div>
-            </div>
-            <div class="sys-bar">
-                <span id="sys-device-info"><i class="fas fa-laptop"></i> Detecting...</span>
-                <span class="fps-pill" onclick="cycleFpsCap()"><span id="sys-fps">60 FPS</span> • <span id="sys-fps-mode">MAX</span></span>
-            </div>
-        </section>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label" id="lbl-stat-online">Đang Online</div>
+                        <div class="stat-val" id="stat-online">14</div>
+                        <div class="stat-sub trend-up" id="stat-online-delta">▲ +2 vừa vào</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label" id="lbl-stat-today">Hôm Nay</div>
+                        <div class="stat-val" id="stat-today">248</div>
+                        <div class="stat-sub" id="lbl-stat-sessions">Lượt phiên</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label" id="lbl-stat-total">Tổng Truy Cập</div>
+                        <div class="stat-val" id="stat-total">12,845</div>
+                        <div class="stat-sub">All-time</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label" id="lbl-stat-ping">Độ Trễ / Ping</div>
+                        <div class="stat-val" id="stat-ping">18ms</div>
+                        <div class="stat-sub trend-up">Stable</div>
+                    </div>
+                </div>
+
+                <div class="sparkline-wrap">
+                    <canvas id="traffic-chart"></canvas>
+                </div>
+
+                <div class="activity-feed" id="activity-feed"></div>
+            </section>
+
+            <!-- LIVE WEB SHOWCASE -->
+            <section class="showcase-panel">
+                <div class="panel-header">
+                    <span><i class="fas fa-globe"></i> <span id="txt-showcase">Live Web Showcase</span></span>
+                    <button class="mini-btn" onclick="loadLiveWebApps()"><i class="fas fa-sync-alt"></i> Sync</button>
+                </div>
+                <div class="web-grid" id="live-web-list">
+                    <div style="grid-column:1/-1; font-size:0.82rem; opacity:0.78; text-align:center; padding:24px;">
+                        <i class="fas fa-spinner fa-spin"></i> Đang quét các trang web live từ GitHub...
+                    </div>
+                </div>
+                <div class="sys-bar">
+                    <span id="sys-device-info"><i class="fas fa-laptop"></i> Detecting...</span>
+                    <span class="fps-pill" onclick="cycleFpsCap()"><span id="sys-fps">60 FPS</span> • <span id="sys-fps-mode">MAX</span></span>
+                </div>
+            </section>
+        </div>
     </div>
 
-    <!-- ================= MENU TIỆN ÍCH NỔI (GÓC DƯỚI PHẢI) ================= -->
+    <!-- ================= MENU TIỆN ÍCH NỔI ================= -->
     <div class="fab-wrapper">
         <div class="utility-menu" id="utility-menu">
             <div class="menu-header-title">
@@ -444,7 +549,6 @@
                 <button class="icon-btn" style="width:24px;height:24px;font-size:0.7rem;" onclick="toggleUtilityMenu()"><i class="fas fa-times"></i></button>
             </div>
 
-            <!-- Chọn ngôn ngữ -->
             <div class="lang-pills">
                 <button class="lang-pill active" id="pill-vi" onclick="setLanguage('vi')">🇻🇳 Tiếng Việt</button>
                 <button class="lang-pill" id="pill-en" onclick="setLanguage('en')">🇺🇸 English</button>
@@ -490,6 +594,10 @@
             <h3 style="margin-bottom:14px; border-bottom:1px solid #00ff41; padding-bottom:8px;">
                 <i class="fas fa-shield-halved"></i> <span id="ctl-title">Kiểm soát trang web</span>
             </h3>
+            <div class="control-row">
+                <span id="ctl-traffic">Người dùng ảo / Thống kê Online</span>
+                <button class="mini-btn" onclick="toggleVirtualTraffic()">Bật / Tắt</button>
+            </div>
             <div class="control-row">
                 <span id="ctl-matrix">Hiệu ứng nền Matrix Rain</span>
                 <button class="mini-btn" id="ctl-matrix-btn" onclick="toggleMatrixRain()">Bật / Tắt</button>
@@ -585,6 +693,7 @@
             document.getElementById('intro-gate').classList.add('hidden');
             document.body.classList.remove('gate-locked');
             document.getElementById('main-dashboard').classList.add('entered');
+            drawTrafficChart();
             if (!isAudioInit) initAudioAPI();
             if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         }
@@ -599,44 +708,160 @@
             if (e.key === 'Enter' && isIntroReady && !isDashboardEntered) { e.preventDefault(); enterDashboard(); }
         });
 
+        /* ================= HỆ THỐNG NGƯỜI DÙNG ẢO & THỐNG KÊ ================= */
+        let trafficActive = true;
+        let onlineCount = 14 + Math.floor(Math.random() * 8);
+        let todayVisits = parseInt(localStorage.getItem('tdh_today_visits') || '248', 10) + 1;
+        let totalVisits = parseInt(localStorage.getItem('tdh_total_visits') || '12845', 10) + 1;
+        let trafficHistory = Array.from({ length: 18 }, () => Math.max(6, onlineCount + Math.floor(Math.random() * 7 - 3)));
+
+        localStorage.setItem('tdh_today_visits', todayVisits);
+        localStorage.setItem('tdh_total_visits', totalVisits);
+
+        const virtualRegions = ['Cần Thơ', 'TP.HCM', 'Hà Nội', 'Đà Nẵng', 'An Giang', 'Vĩnh Long', 'Kiên Giang', 'Singapore', 'Tokyo'];
+        const virtualDevices = ['Chrome • Windows', 'Safari • iPhone', 'Edge • PC', 'Chrome • Android', 'Firefox • Linux'];
+
+        function drawTrafficChart() {
+            const c = document.getElementById('traffic-chart');
+            if (!c) return;
+            const g = c.getContext('2d');
+            c.width = c.offsetWidth || 420;
+            c.height = c.offsetHeight || 68;
+            const w = c.width, h = c.height;
+            const isLight = document.body.classList.contains('light-theme');
+            const color = isLight ? '#059669' : '#00ff41';
+
+            g.clearRect(0, 0, w, h);
+            const max = Math.max(...trafficHistory, 25);
+            const min = Math.min(...trafficHistory, 0);
+            const range = Math.max(max - min, 5);
+            const step = w / (trafficHistory.length - 1);
+
+            g.beginPath();
+            trafficHistory.forEach((v, i) => {
+                const x = i * step;
+                const y = h - 8 - ((v - min) / range) * (h - 18);
+                if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+            });
+            g.strokeStyle = color;
+            g.lineWidth = 2.2;
+            g.stroke();
+
+            g.lineTo(w, h);
+            g.lineTo(0, h);
+            g.closePath();
+            const grad = g.createLinearGradient(0, 0, 0, h);
+            grad.addColorStop(0, isLight ? 'rgba(5,150,105,0.28)' : 'rgba(0,255,65,0.28)');
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            g.fillStyle = grad;
+            g.fill();
+        }
+        window.addEventListener('resize', drawTrafficChart);
+
+        function pushActivityLog(delta) {
+            const feed = document.getElementById('activity-feed');
+            if (!feed) return;
+            const reg = virtualRegions[(Math.random() * virtualRegions.length) | 0];
+            const dev = virtualDevices[(Math.random() * virtualDevices.length) | 0];
+            const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const icon = delta >= 0 ? '🟢' : '⚪';
+            const action = delta >= 0
+                ? (lang === 'vi' ? `Kết nối mới từ ${reg}` : `New connection from ${reg}`)
+                : (lang === 'vi' ? `Rời phiên tại ${reg}` : `Left session in ${reg}`);
+
+            const el = document.createElement('div');
+            el.className = 'feed-item';
+            el.innerHTML = `<span>${icon} ${action} (${dev})</span><span style="opacity:0.65;">${timeStr}</span>`;
+            feed.prepend(el);
+            while (feed.children.length > 5) feed.lastElementChild.remove();
+        }
+
+        function updateTrafficUI(delta = 0) {
+            const isVi = lang === 'vi';
+            document.getElementById('stat-online').innerText = onlineCount;
+            document.getElementById('stat-today').innerText = todayVisits.toLocaleString('en-US');
+            document.getElementById('stat-total').innerText = totalVisits.toLocaleString('en-US');
+            document.getElementById('stat-ping').innerText = (12 + Math.floor(Math.random() * 19)) + 'ms';
+
+            const pillOnline = document.getElementById('pill-online-text');
+            const pillTrend = document.getElementById('pill-trend');
+            const statDelta = document.getElementById('stat-online-delta');
+
+            pillOnline.innerText = isVi ? `${onlineCount} đang online` : `${onlineCount} online`;
+
+            if (delta > 0) {
+                pillTrend.className = 'trend-up'; pillTrend.innerText = `▲ +${delta}`;
+                statDelta.className = 'stat-sub trend-up'; statDelta.innerText = isVi ? `▲ +${delta} vừa vào` : `▲ +${delta} joined`;
+            } else if (delta < 0) {
+                pillTrend.className = 'trend-down'; pillTrend.innerText = `▼ ${delta}`;
+                statDelta.className = 'stat-sub trend-down'; statDelta.innerText = isVi ? `▼ ${delta} vừa rời` : `▼ ${delta} left`;
+            } else {
+                pillTrend.className = 'trend-up'; pillTrend.innerText = '● Live';
+                statDelta.className = 'stat-sub'; statDelta.innerText = isVi ? 'Ổn định' : 'Stable';
+            }
+            drawTrafficChart();
+        }
+
+        function toggleVirtualTraffic() {
+            trafficActive = !trafficActive;
+            const dot = document.getElementById('live-dot');
+            const btn = document.getElementById('traffic-toggle-btn');
+            const txt = document.getElementById('traffic-btn-txt');
+            dot.classList.toggle('paused', !trafficActive);
+            btn.classList.toggle('off', !trafficActive);
+            btn.querySelector('i').style.color = trafficActive ? '#4ade80' : '#f87171';
+            txt.innerText = trafficActive ? (lang === 'vi' ? 'Đang kết nối' : 'Live') : (lang === 'vi' ? 'Đã tạm dừng' : 'Paused');
+            showToast(trafficActive ? 'Đã bật kết nối người dùng ảo' : 'Đã tạm dừng mô phỏng truy cập');
+        }
+
+        // Khởi tạo ban đầu
+        updateTrafficUI(2);
+        pushActivityLog(1);
+        pushActivityLog(1);
+
+        // Vòng lặp tăng/giảm tự động mỗi 2.8 giây
+        setInterval(() => {
+            if (!trafficActive) return;
+            const delta = Math.floor(Math.random() * 5) - 2; // -2 đến +2
+            onlineCount = Math.max(5, Math.min(86, onlineCount + delta));
+            if (delta > 0) {
+                todayVisits += delta;
+                totalVisits += delta;
+                localStorage.setItem('tdh_today_visits', todayVisits);
+                localStorage.setItem('tdh_total_visits', totalVisits);
+            } else if (Math.random() > 0.55) {
+                todayVisits += 1;
+                totalVisits += 1;
+                localStorage.setItem('tdh_today_visits', todayVisits);
+                localStorage.setItem('tdh_total_visits', totalVisits);
+            }
+            trafficHistory.push(onlineCount);
+            if (trafficHistory.length > 18) trafficHistory.shift();
+            updateTrafficUI(delta);
+            if (delta !== 0) pushActivityLog(delta);
+        }, 2800);
+
         /* ================= MENU TIỆN ÍCH NỔI ================= */
         let deferredPrompt = null;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-        });
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
 
         function toggleUtilityMenu() {
-            const menu = document.getElementById('utility-menu');
-            const fab = document.getElementById('fab-trigger');
-            menu.classList.toggle('show');
-            fab.classList.toggle('open');
+            document.getElementById('utility-menu').classList.toggle('show');
+            document.getElementById('fab-trigger').classList.toggle('open');
         }
-
         async function addToHomeScreen() {
             toggleUtilityMenu();
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                await deferredPrompt.userChoice;
-                deferredPrompt = null;
-            } else {
+            if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+            else {
                 const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-                const msg = isIOS
-                    ? 'iOS: Nhấn nút Chia sẻ (Share) → "Thêm vào MH chính"'
-                    : 'Mở menu trình duyệt (⋮) → "Cài đặt / Thêm vào màn hình chính"';
-                showToast(msg, 3800);
+                showToast(isIOS ? 'iOS: Nhấn Chia sẻ → "Thêm vào MH chính"' : 'Mở menu trình duyệt (⋮) → "Cài đặt / Thêm vào MH chính"', 3800);
             }
         }
-
         function shareCurrentPage() {
             toggleUtilityMenu();
-            if (navigator.share) {
-                navigator.share({ title: document.title, url: window.location.href }).catch(() => {});
-            } else {
-                copyURL();
-            }
+            if (navigator.share) navigator.share({ title: document.title, url: window.location.href }).catch(() => {});
+            else copyURL();
         }
-
         function toggleFullscreen() {
             if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
             else document.exitFullscreen?.();
@@ -655,9 +880,7 @@
             document.getElementById('search-count').innerText = '0';
         }
         function clearHighlights() {
-            document.querySelectorAll('mark.hub-highlight').forEach(m => {
-                m.replaceWith(document.createTextNode(m.textContent));
-            });
+            document.querySelectorAll('mark.hub-highlight').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
             document.getElementById('main-dashboard').normalize();
         }
         function findInPage(query) {
@@ -671,9 +894,7 @@
             const nodes = [];
             while (walker.nextNode()) {
                 const n = walker.currentNode;
-                if (n.parentElement && !['SCRIPT','STYLE','INPUT','MARK'].includes(n.parentElement.tagName) && regex.test(n.nodeValue)) {
-                    nodes.push(n);
-                }
+                if (n.parentElement && !['SCRIPT','STYLE','INPUT','MARK'].includes(n.parentElement.tagName) && regex.test(n.nodeValue)) nodes.push(n);
             }
             nodes.forEach(n => {
                 const frag = document.createDocumentFragment();
@@ -682,11 +903,8 @@
                 parts.forEach((p, i) => {
                     frag.appendChild(document.createTextNode(p));
                     if (matches[i]) {
-                        const mark = document.createElement('mark');
-                        mark.className = 'hub-highlight';
-                        mark.textContent = matches[i];
-                        frag.appendChild(mark);
-                        count++;
+                        const mark = document.createElement('mark'); mark.className = 'hub-highlight'; mark.textContent = matches[i];
+                        frag.appendChild(mark); count++;
                     }
                 });
                 n.parentNode.replaceChild(frag, n);
@@ -697,16 +915,11 @@
         /* ================= GOOGLE TRANSLATE ================= */
         let translateLoaded = false;
         function openTranslateModal() {
-            toggleUtilityMenu();
-            openModal('translateModal');
+            toggleUtilityMenu(); openModal('translateModal');
             if (!translateLoaded) {
                 translateLoaded = true;
-                window.googleTranslateElementInit = function () {
-                    new google.translate.TranslateElement({ pageLanguage: 'vi', autoDisplay: false }, 'google_translate_element');
-                };
-                const s = document.createElement('script');
-                s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-                document.body.appendChild(s);
+                window.googleTranslateElementInit = () => new google.translate.TranslateElement({ pageLanguage: 'vi', autoDisplay: false }, 'google_translate_element');
+                const s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; document.body.appendChild(s);
             }
         }
 
@@ -720,7 +933,8 @@
                 qrTitle: "Quét mã QR để truy cập", trackPrefix: "♪ Bài", toastCopy: "Đã copy liên kết!",
                 mShortcut: "Tạo lối tắt màn hình chính", mCopy: "Sao chép địa chỉ liên kết",
                 mFind: "Tìm trong trang", mTranslate: "Dịch trang web", mControl: "Kiểm soát trang web",
-                mShare: "Chia sẻ trang", mTop: "Lên đầu trang", enterBtn: "Bắt đầu vào Web"
+                mShare: "Chia sẻ trang", mTop: "Lên đầu trang", enterBtn: "Bắt đầu vào Web",
+                trafficTitle: "Thống Kê Truy Cập Trực Tiếp", statOnline: "Đang Online", statToday: "Hôm Nay", statTotal: "Tổng Truy Cập"
             },
             en: {
                 roles: ["> Computer Science Student - CTUT_", "> Web Developer (HTML/CSS/JS)_", "> AI & Crypto Enthusiast_"],
@@ -729,7 +943,8 @@
                 qrTitle: "Scan QR to Visit", trackPrefix: "♪ Track", toastCopy: "Link copied to clipboard!",
                 mShortcut: "Add to Home Screen", mCopy: "Copy page link",
                 mFind: "Find in page", mTranslate: "Translate page", mControl: "Site controls",
-                mShare: "Share page", mTop: "Back to top", enterBtn: "Enter Website"
+                mShare: "Share page", mTop: "Back to top", enterBtn: "Enter Website",
+                trafficTitle: "Live Traffic Analytics", statOnline: "Online Now", statToday: "Today", statTotal: "Total Visits"
             }
         };
 
@@ -754,7 +969,13 @@
             document.getElementById('m-share').innerText = t.mShare;
             document.getElementById('m-top').innerText = t.mTop;
             document.getElementById('txt-enter-btn').innerText = t.enterBtn;
+            document.getElementById('txt-traffic-title').innerText = t.trafficTitle;
+            document.getElementById('lbl-stat-online').innerText = t.statOnline;
+            document.getElementById('lbl-stat-today').innerText = t.statToday;
+            document.getElementById('lbl-stat-total').innerText = t.statTotal;
+            document.getElementById('traffic-btn-txt').innerText = trafficActive ? (lang === 'vi' ? 'Đang kết nối' : 'Live') : (lang === 'vi' ? 'Đã tạm dừng' : 'Paused');
             updateTrackLabel();
+            updateTrafficUI(0);
             showToast(lang === 'vi' ? 'Đã chuyển sang Tiếng Việt' : 'Switched to English');
         }
         function toggleLang() { setLanguage(lang === 'vi' ? 'en' : 'vi'); }
@@ -782,10 +1003,7 @@
         }
         initMatrix(); window.addEventListener('resize', initMatrix);
 
-        function toggleMatrixRain() {
-            matrixPaused = !matrixPaused;
-            showToast(matrixPaused ? 'Đã tạm dừng Matrix' : 'Đã bật lại Matrix');
-        }
+        function toggleMatrixRain() { matrixPaused = !matrixPaused; showToast(matrixPaused ? 'Đã tạm dừng Matrix' : 'Đã bật lại Matrix'); }
         function cycleFpsCap() {
             fpsModeIdx = (fpsModeIdx + 1) % fpsModes.length;
             targetFps = fpsModes[fpsModeIdx];
@@ -966,6 +1184,7 @@
         function toggleTheme() {
             document.body.classList.toggle('light-theme');
             localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+            drawTrafficChart();
         }
         if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-theme');
         function openModal(id) { const el = document.getElementById(id); el.style.display = 'flex'; setTimeout(() => el.classList.add('show'), 10); }
